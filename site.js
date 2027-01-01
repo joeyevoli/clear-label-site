@@ -1,5 +1,12 @@
 /* Clear Label site settings.
    Everything Hanna or Joe may need to change is in CONFIG. */
+// Closet types, shared by the primary, kids' and guest closets. Hours are Hanna's (2027-01-01).
+const CLOSET_OPTIONS = [
+  { id: "reach-in", name: "Reach-in",     desc: "One closet you reach into",  hours: { organize: 12, products: 24 } },
+  { id: "walk-in",  name: "Walk-in",      desc: "A closet you step inside",   hours: { organize: 16, products: 32 } },
+  { id: "multi",    name: "Multi-closet", desc: "More than one closet",       hours: { organize: 16, products: 32 } }
+];
+
 const CONFIG = {
   // Paste the Acuity scheduling link here once the account exists.
   bookingUrl: "",
@@ -31,13 +38,13 @@ const CONFIG = {
       { id: "medium", name: "Medium", desc: "Two walls, or one wall and an island", hours: { organize: 16, products: 32 } },
       { id: "large",  name: "Large",  desc: "A full-room kitchen",              hours: { organize: 24, products: 48 } }
     ] },
-    { id: "primary",  name: "Primary closet", size: "large" },
+    { id: "primary", name: "Primary closet", question: "What kind of closet is it?", options: CLOSET_OPTIONS },
     { id: "pantry",   name: "Pantry",         size: "medium" },
-    { id: "kids",     name: "Kids' closet",   size: "medium" },
+    { id: "kids", name: "Kids' closet", question: "What kind of closet is it?", options: CLOSET_OPTIONS },
     { id: "nursery",  name: "Nursery",        size: "medium" },
     { id: "office",   name: "Home office",    size: "medium" },
     { id: "storage",  name: "Storage space",  size: "medium" },
-    { id: "guest",    name: "Guest closet",   size: "small" },
+    { id: "guest", name: "Guest closet", question: "What kind of closet is it?", options: CLOSET_OPTIONS },
     { id: "entry",    name: "Entry closet",   size: "small" },
     { id: "linen",    name: "Linen closet",   size: "small" },
     { id: "bath",     name: "Bathroom",       size: "small" }
@@ -90,7 +97,7 @@ document.querySelectorAll(".nav-toggle").forEach(btn => {
     b.type = "button";
     b.className = "space";
     b.setAttribute("aria-pressed", on ? "true" : "false");
-    const meta = s.options ? (on ? optOf(s).name + ": " + optOf(s).desc.toLowerCase() : "Choose a size") : timeOf(s);
+    const meta = s.options ? (on ? optOf(s).name + ": " + optOf(s).desc.toLowerCase() : "Choose one") : timeOf(s);
     const tick = on ? (s.options ? "Remove" : "Added") : (s.options ? "Choose" : "Add");
     b.innerHTML = '<span><span class="name">' + s.name + '</span><span class="meta">' + meta + "</span></span>" +
       '<span class="tick" aria-hidden="true">' + tick + "</span>";
@@ -99,7 +106,8 @@ document.querySelectorAll(".nav-toggle").forEach(btn => {
 
   function drawSpaces() {
     grid.innerHTML = "";
-    CONFIG.spaces.forEach(s => {
+    // Spaces with a follow-up question take a full row, so they are listed first.
+    [...CONFIG.spaces.filter(s => s.options), ...CONFIG.spaces.filter(s => !s.options)].forEach(s => {
       const b = spaceButton(s);
       if (!s.options) {
         b.addEventListener("click", () => { chosen.has(s.id) ? chosen.delete(s.id) : chosen.add(s.id); draw(); });
