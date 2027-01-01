@@ -102,11 +102,9 @@ document.querySelectorAll(".nav-toggle").forEach(btn => {
 
     const showPrice = unlocked && p.length > 0;
     priced.hidden = !showPrice;
-    getBtn.hidden = unlocked || !form.hidden;
-    getBtn.classList.toggle("disabled", p.length === 0);
-    getBtn.disabled = p.length === 0;
-    getBtn.textContent = p.length === 0 ? "Choose a space to continue" : "Get my price";
-    if (p.length === 0 && !unlocked) form.hidden = true;
+    // The form shows as soon as one space is chosen; the price only after it is sent.
+    form.hidden = unlocked || p.length === 0;
+    getBtn.hidden = unlocked || p.length > 0;
     if (!showPrice) return;
 
     total.textContent = money(sum);
