@@ -354,5 +354,5 @@ h3 { font-size: 1.2rem; letter-spacing: 0.08em; }
 @media (max-width: 700px) { .opts-row { grid-template-columns: 1fr; } }
 
 /* Logo in brackets, like a label */
-.brand::before { content: "["; margin-right: 0.5em; font-weight: 400; }
+.brand::before { content: "["; font-weight: 400; }
 .brand::after { content: "]"; font-weight: 400; letter-spacing: 0; }
