@@ -352,3 +352,7 @@ h3 { font-size: 1.2rem; letter-spacing: 0.08em; }
 .opt[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 .opt[aria-pressed="true"] .meta { color: rgba(255,255,255,0.78); }
 @media (max-width: 700px) { .opts-row { grid-template-columns: 1fr; } }
+
+/* Logo in brackets, like a label */
+.brand::before { content: "["; margin-right: 0.5em; font-weight: 400; }
+.brand::after { content: "]"; font-weight: 400; letter-spacing: 0; }
