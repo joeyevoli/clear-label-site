@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clear Label | Home organizing in New York, priced before you book</title>
-<meta name="description" content="Clear Label organizes homes across Manhattan and Brooklyn. Choose your spaces, see the price, pick a date. No consultation and no waiting for a proposal.">
+<meta name="description" content="Clear Label organizes homes across Manhattan and Brooklyn. Choose your spaces, get your price, pick a date. No consultation and no waiting for a proposal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=IBM+Plex+Mono:wght@400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
@@ -34,9 +34,9 @@
       <div class="panel-text">
         <span class="eyebrow">Home organizing · Manhattan and Brooklyn</span>
         <h1>Your home, in order.<br>Your price, in minutes.</h1>
-        <p>Choose your spaces, see the price, pick a date. No consultation, and no waiting two weeks for a proposal.</p>
+        <p>Choose your spaces, get your price, pick a date. No consultation, and no waiting two weeks for a proposal.</p>
         <div class="hero-actions">
-          <a class="btn light" href="#quote">See your price</a>
+          <a class="btn light" href="#quote">Get your price</a>
           <a class="btn outline" href="moves.html">Planning a move?</a>
         </div>
       </div>
@@ -45,9 +45,9 @@
 
   <section class="tiles-wrap" aria-label="Spaces">
     <div class="tiles">
-      <a class="tile t1" href="#quote"><span class="tile-cap"><small>Space</small>Kitchen<em data-shelf="kitchen"></em></span></a>
-      <a class="tile t2" href="#quote"><span class="tile-cap"><small>Space</small>Primary closet<em data-shelf="primary"></em></span></a>
-      <a class="tile t3" href="#quote"><span class="tile-cap"><small>Space</small>Nursery<em data-shelf="nursery"></em></span></a>
+      <a class="tile t1" href="#quote"><span class="tile-cap"><small>Space</small>Kitchen</span></a>
+      <a class="tile t2" href="#quote"><span class="tile-cap"><small>Space</small>Primary closet</span></a>
+      <a class="tile t3" href="#quote"><span class="tile-cap"><small>Space</small>Nursery</span></a>
     </div>
   </section>
 
@@ -57,12 +57,12 @@
         <div class="step">
           <div class="num">01</div>
           <h3>Pick your spaces</h3>
-          <p>A closet, a kitchen, the whole home. Each one has a set price.</p>
+          <p>A closet, a kitchen, the whole home. Choose one or several.</p>
         </div>
         <div class="step">
           <div class="num">02</div>
-          <h3>See your price</h3>
-          <p>The total is on the screen before you talk to anyone. What we quote is what you pay.</p>
+          <h3>Get your price</h3>
+          <p>Give us your name, email and neighborhood and the price appears on the screen. What we quote is what you pay.</p>
         </div>
         <div class="step">
           <div class="num">03</div>
@@ -78,7 +78,7 @@
       <div class="section-head">
         <span class="label">Your quote</span>
         <h2>Which spaces need a home for everything?</h2>
-        <p>Select as many as you like. The price updates as you go.</p>
+        <p>Select as many as you like, then tell us where you are. Your price appears on this page.</p>
       </div>
 
       <div class="quote">
@@ -92,13 +92,27 @@
         </div>
 
         <aside class="summary" id="summary" aria-live="polite">
-          <span class="label">Your price</span>
-          <p class="empty" id="summary-empty">Nothing selected yet. Choose a space to see its price.</p>
+          <span class="label">Your selection</span>
+          <p class="empty" id="summary-empty">Nothing selected yet. Choose a space to begin.</p>
           <ul id="summary-list"></ul>
-          <div class="total"><span>Total</span><span id="summary-total">$0</span></div>
-          <p class="fine">For the organizing work. Products are extra and billed at cost. Prices are before any sales tax that applies.</p>
-          <a class="btn disabled" id="book-btn">Choose a space to continue</a>
-          <p class="after" id="book-after"></p>
+          <button class="btn disabled" id="get-price" type="button" disabled>Choose a space to continue</button>
+
+          <form id="lead-form" class="lead" hidden>
+            <p class="lead-intro">Tell us where to send your price. It appears here straight away.</p>
+            <label>Name<input name="name" required autocomplete="name"></label>
+            <label>Email<input name="email" type="email" required autocomplete="email"></label>
+            <label>Neighborhood or ZIP code<input name="location" required autocomplete="postal-code"></label>
+            <button class="btn" type="submit">Show my price</button>
+            <p class="fine">We'll email a copy of your quote. No calls unless you ask for one.</p>
+          </form>
+
+          <div id="priced" hidden>
+            <div class="total"><span>Your price</span><span id="summary-total">$0</span></div>
+            <p class="fine">For the organizing work. Products are extra and billed at cost. Prices are before any sales tax that applies.</p>
+            <a class="btn disabled" id="book-btn">Deposit opens soon</a>
+            <p class="after" id="book-after"></p>
+            <p class="after" id="lead-note" hidden>Draft: these details were not saved. Add a form service address in site.js.</p>
+          </div>
         </aside>
       </div>
     </div>
@@ -200,7 +214,7 @@
         </details>
         <details>
           <summary>What if I need more than one space?</summary>
-          <p>Select each one above and the total adds up. For a whole home or a move, it's easier to <a href="moves.html">talk it through</a>.</p>
+          <p>Select each one above and your price covers them all. For a whole home or a move, it's easier to <a href="moves.html">talk it through</a>.</p>
         </details>
       </div>
     </div>
@@ -219,7 +233,7 @@
   </div>
 </footer>
 
-<div class="mobile-bar" id="mobile-bar"><span class="amt" id="mobile-total">$0</span><a href="#summary">Review and book</a></div>
+<div class="mobile-bar" id="mobile-bar"><span class="amt" id="mobile-count">0 spaces</span><a href="#summary">Get my price</a></div>
 
 <script src="site.js"></script>
 </body>

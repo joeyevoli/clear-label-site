@@ -7,6 +7,9 @@ const CONFIG = {
   email: "",
   // Flat amount charged to hold a date. Placeholder until decided.
   deposit: 250,
+  // Where the name, email and location are sent (a form service address).
+  // Until this is set, the details a visitor types are not saved anywhere.
+  leadEndpoint: "",
 
   // Prices by size, from the model (12/31): $125 per organizer hour.
   // organize = organizing only. products = organizing plus choosing,
@@ -44,27 +47,30 @@ document.querySelectorAll(".nav-toggle").forEach(btn => {
   });
 });
 
-/* Quote builder (home page only) */
+/* Quote builder (home page only).
+   Prices stay hidden until the visitor gives a name, email and location. */
 (function quote() {
   const grid = document.getElementById("spaces");
   if (!grid) return;
 
   let mode = "products";
+  let unlocked = false;
+  try { unlocked = sessionStorage.getItem("cl-unlocked") === "1"; } catch (e) {}
   const chosen = new Set();
-  const list = document.getElementById("summary-list");
-  const empty = document.getElementById("summary-empty");
-  const total = document.getElementById("summary-total");
-  const book = document.getElementById("book-btn");
-  const after = document.getElementById("book-after");
-  const modeHelp = document.getElementById("mode-help");
+  const $ = id => document.getElementById(id);
+  const list = $("summary-list"), empty = $("summary-empty"), getBtn = $("get-price");
+  const form = $("lead-form"), priced = $("priced"), total = $("summary-total");
+  const book = $("book-btn"), after = $("book-after"), modeHelp = $("mode-help");
+  const bar = $("mobile-bar"), barCount = $("mobile-count");
 
   const help = {
     products: "We edit and organize the space, then choose, buy and install the bins, dividers and hangers that keep it that way. Products are billed at what they cost us, with no markup. Most clients choose this.",
     organize: "We edit and organize the space using what you already own. A good first step if you've never worked with an organizer."
   };
-
   const priceOf = s => CONFIG.sizes[s.size][mode];
   const timeOf = s => CONFIG.sizes[s.size][mode === "products" ? "timeProducts" : "timeOrganize"];
+  const picked = () => CONFIG.spaces.filter(s => chosen.has(s.id));
+  const modeName = () => mode === "products" ? "Organizing with products" : "Organizing only";
 
   function drawSpaces() {
     grid.innerHTML = "";
@@ -73,65 +79,88 @@ document.querySelectorAll(".nav-toggle").forEach(btn => {
       b.type = "button";
       b.className = "space";
       b.setAttribute("aria-pressed", chosen.has(s.id) ? "true" : "false");
-      b.innerHTML =
-        '<span><span class="name">' + s.name + '</span><span class="meta">' + timeOf(s) + "</span></span>" +
-        '<span class="price">' + money(priceOf(s)) + "</span>";
-      b.addEventListener("click", () => {
-        chosen.has(s.id) ? chosen.delete(s.id) : chosen.add(s.id);
-        draw();
-      });
+      b.innerHTML = '<span><span class="name">' + s.name + '</span><span class="meta">' + timeOf(s) + "</span></span>" +
+        '<span class="tick" aria-hidden="true">' + (chosen.has(s.id) ? "Added" : "Add") + "</span>";
+      b.addEventListener("click", () => { chosen.has(s.id) ? chosen.delete(s.id) : chosen.add(s.id); draw(); });
       grid.appendChild(b);
     });
   }
 
   function drawSummary() {
-    const picked = CONFIG.spaces.filter(s => chosen.has(s.id));
+    const p = picked();
+    const sum = p.reduce((t, s) => t + priceOf(s), 0);
     list.innerHTML = "";
-    picked.forEach(s => {
+    p.forEach(s => {
       const li = document.createElement("li");
-      li.innerHTML = "<span>" + s.name + "</span><span>" + money(priceOf(s)) + "</span>";
+      li.innerHTML = "<span>" + s.name + "</span><span>" + (unlocked ? money(priceOf(s)) : "") + "</span>";
       list.appendChild(li);
     });
-    const sum = picked.reduce((t, s) => t + priceOf(s), 0);
-    empty.hidden = picked.length > 0;
-    total.textContent = money(sum);
-    document.getElementById("mobile-total").textContent = money(sum);
-    document.getElementById("mobile-bar").classList.toggle("show", picked.length > 0);
+    empty.hidden = p.length > 0;
+    barCount.textContent = p.length + (p.length === 1 ? " space" : " spaces");
+    bar.classList.toggle("show", p.length > 0);
+    bar.querySelector("a").textContent = unlocked ? "See my price" : "Get my price";
 
-    const ready = picked.length > 0;
-    if (!ready) {
-      book.textContent = "Choose a space to continue";
-      book.classList.add("disabled");
-      book.removeAttribute("href");
-      after.textContent = "";
-    } else if (CONFIG.bookingUrl) {
-      book.textContent = "Choose a date";
+    const showPrice = unlocked && p.length > 0;
+    priced.hidden = !showPrice;
+    getBtn.hidden = unlocked || !form.hidden;
+    getBtn.classList.toggle("disabled", p.length === 0);
+    getBtn.disabled = p.length === 0;
+    getBtn.textContent = p.length === 0 ? "Choose a space to continue" : "Get my price";
+    if (p.length === 0 && !unlocked) form.hidden = true;
+    if (!showPrice) return;
+
+    total.textContent = money(sum);
+    if (CONFIG.bookingUrl) {
+      book.textContent = "Hold a date with a " + money(CONFIG.deposit) + " deposit";
       book.classList.remove("disabled");
       book.href = CONFIG.bookingUrl;
-      after.textContent = money(CONFIG.deposit) + " holds your date. The rest is due after the work is done.";
-    } else if (CONFIG.email) {
-      const lines = picked.map(s => "- " + s.name + ": " + money(priceOf(s))).join("\n");
-      const body = "I'd like to book:\n" + lines + "\nTotal: " + money(sum) +
-        "\n(" + (mode === "products" ? "Organizing with products" : "Organizing only") + ")\n\nDates that work for me:\n";
-      book.textContent = "Request a date";
-      book.classList.remove("disabled");
-      book.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Booking request") + "&body=" + encodeURIComponent(body);
-      after.textContent = "We'll reply with available dates.";
+      after.textContent = "The rest is due after the work is done.";
     } else {
-      book.textContent = "Booking opens soon";
+      book.textContent = "Deposit opens soon";
       book.classList.add("disabled");
       book.removeAttribute("href");
-      after.textContent = "Draft: add the booking link or an email address in site.js.";
+      after.textContent = "Draft: add the booking link in site.js.";
     }
   }
 
   function draw() { drawSpaces(); drawSummary(); }
 
+  getBtn.addEventListener("click", () => {
+    form.hidden = false;
+    getBtn.hidden = true;
+    form.querySelector("input").focus();
+  });
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const p = picked();
+    const lead = {
+      name: d.get("name"), email: d.get("email"), location: d.get("location"),
+      service: modeName(),
+      spaces: p.map(s => s.name).join(", "),
+      total: p.reduce((t, s) => t + priceOf(s), 0)
+    };
+    // Sends the details to you. Until leadEndpoint is set, nothing is saved.
+    if (CONFIG.leadEndpoint) {
+      fetch(CONFIG.leadEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(lead)
+      }).catch(() => {});
+    }
+    unlocked = true;
+    try { sessionStorage.setItem("cl-unlocked", "1"); } catch (e) {}
+    form.hidden = true;
+    $("lead-note").hidden = !!CONFIG.leadEndpoint;
+    draw();
+    priced.scrollIntoView({ block: "nearest" });
+  });
+
   document.querySelectorAll(".mode button").forEach(btn => {
     btn.addEventListener("click", () => {
       mode = btn.dataset.mode;
-      document.querySelectorAll(".mode button").forEach(x =>
-        x.setAttribute("aria-pressed", x === btn ? "true" : "false"));
+      document.querySelectorAll(".mode button").forEach(x => x.setAttribute("aria-pressed", x === btn ? "true" : "false"));
       modeHelp.textContent = help[mode];
       draw();
     });
@@ -140,12 +169,6 @@ document.querySelectorAll(".nav-toggle").forEach(btn => {
   modeHelp.textContent = help[mode];
   draw();
 })();
-
-/* Hero shelf: show real prices from CONFIG so the two never disagree */
-document.querySelectorAll("[data-shelf]").forEach(el => {
-  const s = CONFIG.spaces.find(x => x.id === el.dataset.shelf);
-  if (s) el.textContent = "From " + money(CONFIG.sizes[s.size].organize);
-});
 
 /* Inquiry forms: compose an email until a form service is chosen */
 document.querySelectorAll("form.inquiry").forEach(form => {

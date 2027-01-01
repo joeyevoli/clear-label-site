@@ -327,3 +327,15 @@ h3 { font-size: 1.2rem; letter-spacing: 0.08em; }
 .tile.t1 { background: linear-gradient(to top, rgba(20,16,13,0.7), rgba(20,16,13,0.05) 60%), url("https://images.unsplash.com/photo-1781358078297-d16242fe9272?auto=format&fit=crop&q=75&w=900") center / cover; }
 .tile.t2 { background: linear-gradient(to top, rgba(20,16,13,0.7), rgba(20,16,13,0.05) 60%), url("https://images.unsplash.com/photo-1604882767135-b41fac508fff?auto=format&fit=crop&q=75&w=900") center / cover; }
 .tile.t3 { background: linear-gradient(to top, rgba(20,16,13,0.7), rgba(20,16,13,0.05) 60%), url("https://images.unsplash.com/photo-1639751907353-3629fc00d2b2?auto=format&fit=crop&q=75&w=900") center / cover; }
+
+/* Gated quote */
+.space .tick { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.space[aria-pressed="true"] .tick { color: #fff; }
+.summary .btn, .lead .btn { width: 100%; text-align: center; }
+.lead { display: grid; gap: 14px; margin-top: 6px; }
+.lead[hidden], #priced[hidden], #get-price[hidden] { display: none; }
+.lead-intro { margin: 0; font-size: 0.95rem; }
+.lead label { display: grid; gap: 6px; font-size: 0.82rem; color: var(--muted); }
+.lead input { font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); padding: 11px 12px; width: 100%; border-radius: 0; }
+.lead .fine { margin: 0; }
+.mobile-bar .amt { font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; }
