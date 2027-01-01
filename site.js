@@ -144,7 +144,7 @@ document.querySelectorAll(".nav-toggle").forEach(btn => {
 /* Hero shelf: show real prices from CONFIG so the two never disagree */
 document.querySelectorAll("[data-shelf]").forEach(el => {
   const s = CONFIG.spaces.find(x => x.id === el.dataset.shelf);
-  if (s) el.textContent = money(CONFIG.sizes[s.size].products);
+  if (s) el.textContent = "From " + money(CONFIG.sizes[s.size].organize);
 });
 
 /* Inquiry forms: compose an email until a form service is chosen */
