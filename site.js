@@ -24,7 +24,7 @@ const CONFIG = {
   // organize = organizing only. products = organizing plus choosing,
   // buying and installing products (the products themselves are billed at cost).
   sizes: {
-    small:  { organize: 500,  products: 1250, timeOrganize: "About half a day",            timeProducts: "Two visits" },
+    small:  { organize: 500,  products: 1250, timeOrganize: "About half a day",            timeProducts: "Two days, team of one" },
     medium: { organize: 1000, products: 2500, timeOrganize: "About half a day, team of two", timeProducts: "Two days, team of two" },
     large:  { organize: 1500, products: 3500, timeOrganize: "One day, team of two",        timeProducts: "Two days, team of two" }
   },
