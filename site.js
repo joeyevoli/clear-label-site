@@ -13,7 +13,7 @@ const CONFIG = {
   // The address inquiries and emailed quotes go to.
   email: "",
   // Flat amount charged to hold a date. Placeholder until decided.
-  deposit: 250,
+  deposit: 100,
   // Price per organizer hour, used for spaces that are priced by hours.
   rate: 125,
   // Where the name, email and location are sent (a form service address).
@@ -174,7 +174,7 @@ document.querySelectorAll(".nav-toggle").forEach(btn => {
       book.textContent = "Hold a date with a " + money(CONFIG.deposit) + " deposit";
       book.classList.remove("disabled");
       book.href = CONFIG.bookingUrl;
-      after.textContent = "The rest is due after the work is done.";
+      after.textContent = "We start at 10 AM. The deposit is refundable up to 24 hours before your start time. The rest is due after the work is done.";
     } else {
       book.textContent = "Deposit opens soon";
       book.classList.add("disabled");
