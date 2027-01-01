@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clear Label | Home organizing in New York, priced before you book</title>
+<meta name="description" content="Clear Label organizes homes across Manhattan and Brooklyn. Choose your spaces, see the price, pick a date. No consultation and no waiting for a proposal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="draft-bar">Draft. Prices, space sizes and the deposit are placeholders until Hanna confirms them.</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Clear Label</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html#quote">Organizing</a>
+      <a href="moves.html">Moves</a>
+      <a href="memberships.html">Memberships</a>
+      <a href="offices.html">Offices</a>
+      <a href="index.html#about">About</a>
+      <a class="btn small" href="index.html#quote">See your price</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Your home, in order. Your price, <em>in minutes.</em></h1>
+        <p class="lede">Clear Label organizes homes across Manhattan and Brooklyn. Choose your spaces, see the price, pick a date. No consultation, and no waiting two weeks for a proposal.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#quote">See your price</a>
+          <a class="btn ghost" href="moves.html">Planning a move?</a>
+        </div>
+        <p class="hero-note">Every quote is set by an organizer with ten years in New York homes.</p>
+      </div>
+      <div aria-hidden="true">
+        <div class="shelf">
+          <div class="shelf-row"><span>Pantry</span><span data-shelf="pantry"></span></div>
+          <div class="shelf-row"><span>Primary closet</span><span data-shelf="primary"></span></div>
+          <div class="shelf-row"><span>Nursery</span><span data-shelf="nursery"></span></div>
+          <div class="shelf-row"><span>Linen closet</span><span data-shelf="linen"></span></div>
+        </div>
+        <p class="shelf-caption">Organizing with products. Products billed at cost.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight band">
+    <div class="wrap">
+      <div class="steps">
+        <div class="step">
+          <div class="num">01</div>
+          <h3>Pick your spaces</h3>
+          <p>A closet, a kitchen, the whole home. Each one has a set price.</p>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <h3>See your price</h3>
+          <p>The total is on the screen before you talk to anyone. What we quote is what you pay.</p>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <h3>Choose a date</h3>
+          <p>A deposit holds the day. We arrive, do the work, and take the donations with us.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quote">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Your quote</span>
+        <h2>Which spaces need a home for everything?</h2>
+        <p>Select as many as you like. The price updates as you go.</p>
+      </div>
+
+      <div class="quote">
+        <div>
+          <div class="mode" role="group" aria-label="Type of service">
+            <button type="button" data-mode="products" aria-pressed="true">Organizing with products</button>
+            <button type="button" data-mode="organize" aria-pressed="false">Organizing only</button>
+          </div>
+          <p class="mode-help" id="mode-help"></p>
+          <div class="spaces" id="spaces"></div>
+        </div>
+
+        <aside class="summary" id="summary" aria-live="polite">
+          <span class="label">Your price</span>
+          <p class="empty" id="summary-empty">Nothing selected yet. Choose a space to see its price.</p>
+          <ul id="summary-list"></ul>
+          <div class="total"><span>Total</span><span id="summary-total">$0</span></div>
+          <p class="fine">For the organizing work. Products are extra and billed at cost. Prices are before any sales tax that applies.</p>
+          <a class="btn disabled" id="book-btn">Choose a space to continue</a>
+          <p class="after" id="book-after"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Why Clear Label</span>
+        <h2>No surprises, before or after.</h2>
+      </div>
+      <div class="three">
+        <div>
+          <span class="label">The quote</span>
+          <h3>Priced by someone who has done the work</h3>
+          <p>Your price is set from ten years of organizing New York kitchens and closets, not guessed over the phone. It doesn't grow once your things are out on the floor.</p>
+        </div>
+        <div>
+          <span class="label">The products</span>
+          <h3>Bins and dividers at cost</h3>
+          <p>We choose, buy and install what your space needs, and you pay what it cost us. No markup, and anything we don't use goes back.</p>
+        </div>
+        <div>
+          <span class="label">Your time</span>
+          <h3>Nothing to schedule but the work</h3>
+          <p>No walkthrough to wait for and no proposal to chase. You'll know the price today and can hold a date in the same sitting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="two">
+        <div class="card">
+          <span class="label">Moves</span>
+          <h3>Unpacked and set up before you're back at work</h3>
+          <p>We unpack every box and set up the whole home, so the family doesn't miss a beat. A move is quoted after a short call.</p>
+          <a class="more" href="moves.html">How a move works</a>
+        </div>
+        <div class="card">
+          <span class="label">Memberships</span>
+          <h3>Kept in order, season after season</h3>
+          <p>Wardrobes turned over twice a year, or a visit each quarter to reset what we set up. For homes we already know.</p>
+          <a class="more" href="memberships.html">See memberships</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="about">
+    <div class="wrap">
+      <div class="about">
+        <div>
+          <span class="label">About</span>
+          <h2 style="margin-top:18px">Ten years inside New York homes.</h2>
+        </div>
+        <div>
+          <p>Clear Label was started by Hanna, who has spent ten years organizing homes in this city, from studio closets to brownstones.</p>
+          <p>Most people call about space. What they're living with is slower mornings, time lost looking for things, and buying what they already own. The fix is the same every time: keep what you use, let go of the rest, and give every item a home.</p>
+          <p>Hanna sets every quote and plans every project herself.</p>
+          <div class="areas">
+            <span class="label">Upper East Side</span>
+            <span class="label">Upper West Side</span>
+            <span class="label">Chelsea</span>
+            <span class="label">Tribeca</span>
+            <span class="label">West Village</span>
+            <span class="label">Financial District</span>
+            <span class="label">Williamsburg</span>
+            <span class="label">Brooklyn Heights</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Questions</span>
+        <h2>Before you book</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>How can you price a space without seeing it?</summary>
+          <p>After ten years, we know how long a primary closet or a pantry takes. If your space is unusually large or you'd like us to look first, tell us when you book and we'll confirm the price before the day.</p>
+        </details>
+        <details>
+          <summary>What do products cost?</summary>
+          <p>It depends on the space and what you already own. Products are billed separately at what they cost us, with no markup, and we return what we don't use.</p>
+        </details>
+        <details>
+          <summary>Do I have to get rid of things?</summary>
+          <p>No. We'll show you what you have and you decide. Most clients let go of more than they expected once they can see it all. We take donations with us.</p>
+        </details>
+        <details>
+          <summary>Do I need to be home?</summary>
+          <p>For the start, so we can learn how you use the space, and for a walkthrough at the end. In between, it's up to you.</p>
+        </details>
+        <details>
+          <summary>What if I need more than one space?</summary>
+          <p>Select each one above and the total adds up. For a whole home or a move, it's easier to <a href="moves.html">talk it through</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2027 Clear Label. New York City.</span>
+    <nav aria-label="Footer">
+      <a href="index.html#quote">Organizing</a>
+      <a href="moves.html">Moves</a>
+      <a href="memberships.html">Memberships</a>
+      <a href="offices.html">Offices</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="mobile-bar" id="mobile-bar"><span class="amt" id="mobile-total">$0</span><a href="#summary">Review and book</a></div>
+
+<script src="site.js"></script>
+</body>
+</html>
