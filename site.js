@@ -9,7 +9,7 @@ const CLOSET_OPTIONS = [
 
 const CONFIG = {
   // Paste the Acuity scheduling link here once the account exists.
-  bookingUrl: "",
+  bookingUrl: "https://app.acuityscheduling.com/schedule.php?owner=41187184&appointmentType=102333948",
   // The address inquiries and emailed quotes go to.
   email: "",
   // Flat amount charged to hold a date. Placeholder until decided.
