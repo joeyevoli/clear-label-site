@@ -12,8 +12,6 @@ const CONFIG = {
   bookingUrl: "",
   // The address inquiries and emailed quotes go to.
   email: "",
-  // The phone number shown on the site, written the way it should read, e.g. "(212) 555-0100".
-  phone: "",
   // Flat amount charged to hold a date. Placeholder until decided.
   deposit: 250,
   // Price per organizer hour, used for spaces that are priced by hours.
@@ -232,29 +230,35 @@ document.querySelectorAll(".nav-toggle").forEach(btn => {
   draw();
 })();
 
-/* Phone number: filled in from CONFIG so it is typed in one place */
-document.querySelectorAll("[data-phone]").forEach(a => {
-  if (CONFIG.phone) {
-    a.textContent = CONFIG.phone;
-    a.href = "tel:" + CONFIG.phone.replace(/[^0-9+]/g, "");
-  } else {
-    a.textContent = "number to come";
-  }
-});
-
-/* Inquiry forms: compose an email until a form service is chosen */
+/* Inquiry forms (call request, moves, offices).
+   With leadEndpoint set, the details are sent there. Otherwise, with an email
+   set, a ready-to-send email opens. With neither, nothing is saved. */
 document.querySelectorAll("form.inquiry").forEach(form => {
   form.addEventListener("submit", e => {
     e.preventDefault();
     const note = form.querySelector(".form-note");
-    if (!CONFIG.email) {
-      note.textContent = "Draft: add an email address in site.js and this form will open a ready-to-send email.";
-      return;
+    const subject = form.dataset.subject || "Inquiry";
+    const data = Object.fromEntries(new FormData(form).entries());
+    const done = form.dataset.success || "Thank you. We'll be in touch.";
+    if (CONFIG.leadEndpoint) {
+      const btn = form.querySelector("button[type=submit]");
+      btn.disabled = true;
+      fetch(CONFIG.leadEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(Object.assign({ type: subject }, data))
+      }).then(r => {
+        if (!r.ok) throw new Error();
+        form.reset();
+        note.textContent = done;
+      }).catch(() => {
+        note.textContent = "Something went wrong and this wasn't sent. Please try again.";
+      }).finally(() => { btn.disabled = false; });
+    } else if (CONFIG.email) {
+      const body = Object.entries(data).map(([k, v]) => k + ": " + v).join("\n");
+      window.location.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    } else {
+      note.textContent = "Draft: this was not sent. Add a form service address in site.js.";
     }
-    const data = new FormData(form);
-    const body = Array.from(data.entries()).map(([k, v]) => k + ": " + v).join("\n");
-    window.location.href = "mailto:" + CONFIG.email +
-      "?subject=" + encodeURIComponent(form.dataset.subject || "Inquiry") +
-      "&body=" + encodeURIComponent(body);
   });
 });
