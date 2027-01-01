@@ -7,6 +7,8 @@ const CONFIG = {
   email: "",
   // Flat amount charged to hold a date. Placeholder until decided.
   deposit: 250,
+  // Price per organizer hour, used for spaces that are priced by hours.
+  rate: 125,
   // Where the name, email and location are sent (a form service address).
   // Until this is set, the details a visitor types are not saved anywhere.
   leadEndpoint: "",
@@ -22,7 +24,13 @@ const CONFIG = {
 
   // Which size each space is. These are Claude's guesses - Hanna to correct.
   spaces: [
-    { id: "kitchen",  name: "Kitchen",        size: "large" },
+    // Kitchen asks a follow-up question. Hours are Hanna's (2027-01-01);
+    // the price is hours x rate.
+    { id: "kitchen",  name: "Kitchen", question: "How big is your kitchen?", options: [
+      { id: "small",  name: "Small",  desc: "One wall",                         hours: { organize: 12, products: 28 } },
+      { id: "medium", name: "Medium", desc: "Two walls, or one wall and an island", hours: { organize: 16, products: 32 } },
+      { id: "large",  name: "Large",  desc: "A full-room kitchen",              hours: { organize: 24, products: 48 } }
+    ] },
     { id: "primary",  name: "Primary closet", size: "large" },
     { id: "pantry",   name: "Pantry",         size: "medium" },
     { id: "kids",     name: "Kids' closet",   size: "medium" },
@@ -67,22 +75,68 @@ document.querySelectorAll(".nav-toggle").forEach(btn => {
     products: "We edit and organize the space, then choose, buy and install the bins, dividers and hangers that keep it that way. Products are billed at what they cost us, with no markup. Most clients choose this.",
     organize: "We edit and organize the space using what you already own. A good first step if you've never worked with an organizer."
   };
-  const priceOf = s => CONFIG.sizes[s.size][mode];
+  const choice = {};          // space id -> chosen option id, for spaces with a follow-up
+  const open = new Set();     // spaces whose follow-up is showing
+  const optOf = s => s.options && s.options.find(o => o.id === choice[s.id]);
+  const priceOf = s => s.options ? CONFIG.rate * optOf(s).hours[mode] : CONFIG.sizes[s.size][mode];
   const timeOf = s => CONFIG.sizes[s.size][mode === "products" ? "timeProducts" : "timeOrganize"];
+  const labelOf = s => s.options ? s.name + ", " + optOf(s).name.toLowerCase() : s.name;
   const picked = () => CONFIG.spaces.filter(s => chosen.has(s.id));
   const modeName = () => mode === "products" ? "Organizing with products" : "Organizing only";
+
+  function spaceButton(s) {
+    const on = chosen.has(s.id);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "space";
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    const meta = s.options ? (on ? optOf(s).name + ": " + optOf(s).desc.toLowerCase() : "Choose a size") : timeOf(s);
+    const tick = on ? (s.options ? "Remove" : "Added") : (s.options ? "Choose" : "Add");
+    b.innerHTML = '<span><span class="name">' + s.name + '</span><span class="meta">' + meta + "</span></span>" +
+      '<span class="tick" aria-hidden="true">' + tick + "</span>";
+    return b;
+  }
 
   function drawSpaces() {
     grid.innerHTML = "";
     CONFIG.spaces.forEach(s => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "space";
-      b.setAttribute("aria-pressed", chosen.has(s.id) ? "true" : "false");
-      b.innerHTML = '<span><span class="name">' + s.name + '</span><span class="meta">' + timeOf(s) + "</span></span>" +
-        '<span class="tick" aria-hidden="true">' + (chosen.has(s.id) ? "Added" : "Add") + "</span>";
-      b.addEventListener("click", () => { chosen.has(s.id) ? chosen.delete(s.id) : chosen.add(s.id); draw(); });
-      grid.appendChild(b);
+      const b = spaceButton(s);
+      if (!s.options) {
+        b.addEventListener("click", () => { chosen.has(s.id) ? chosen.delete(s.id) : chosen.add(s.id); draw(); });
+        grid.appendChild(b);
+        return;
+      }
+      // A space with a follow-up question: it only counts once an option is chosen.
+      const group = document.createElement("div");
+      group.className = "space-group";
+      b.setAttribute("aria-expanded", open.has(s.id) ? "true" : "false");
+      b.addEventListener("click", () => {
+        if (chosen.has(s.id)) { chosen.delete(s.id); delete choice[s.id]; open.delete(s.id); }
+        else { open.has(s.id) ? open.delete(s.id) : open.add(s.id); }
+        draw();
+      });
+      group.appendChild(b);
+      if (open.has(s.id)) {
+        const box = document.createElement("div");
+        box.className = "opts";
+        box.setAttribute("role", "group");
+        box.setAttribute("aria-label", s.question);
+        box.innerHTML = '<p class="opts-q">' + s.question + "</p>";
+        const row = document.createElement("div");
+        row.className = "opts-row";
+        s.options.forEach(o => {
+          const ob = document.createElement("button");
+          ob.type = "button";
+          ob.className = "opt";
+          ob.setAttribute("aria-pressed", choice[s.id] === o.id ? "true" : "false");
+          ob.innerHTML = '<span class="name">' + o.name + '</span><span class="meta">' + o.desc + "</span>";
+          ob.addEventListener("click", () => { choice[s.id] = o.id; chosen.add(s.id); draw(); });
+          row.appendChild(ob);
+        });
+        box.appendChild(row);
+        group.appendChild(box);
+      }
+      grid.appendChild(group);
     });
   }
 
@@ -92,7 +146,7 @@ document.querySelectorAll(".nav-toggle").forEach(btn => {
     list.innerHTML = "";
     p.forEach(s => {
       const li = document.createElement("li");
-      li.innerHTML = "<span>" + s.name + "</span><span>" + (unlocked ? money(priceOf(s)) : "") + "</span>";
+      li.innerHTML = "<span>" + labelOf(s) + "</span><span>" + (unlocked ? money(priceOf(s)) : "") + "</span>";
       list.appendChild(li);
     });
     empty.hidden = p.length > 0;
@@ -136,7 +190,7 @@ document.querySelectorAll(".nav-toggle").forEach(btn => {
     const lead = {
       name: d.get("name"), email: d.get("email"), location: d.get("location"),
       service: modeName(),
-      spaces: p.map(s => s.name).join(", "),
+      spaces: p.map(labelOf).join(", "),
       total: p.reduce((t, s) => t + priceOf(s), 0)
     };
     // Sends the details to you. Until leadEndpoint is set, nothing is saved.
