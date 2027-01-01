@@ -321,3 +321,9 @@ h3 { font-size: 1.2rem; letter-spacing: 0.08em; }
   .panel-hero { min-height: 560px; }
 }
 @media (max-width: 900px) { .panel-hero { padding-top: 64px; } }
+
+/* Stock stand-in photos (Unsplash, free licence), loaded from Unsplash. Replace with Clear Label work. */
+.panel-hero { background: linear-gradient(to top, rgba(20,16,13,0.78), rgba(20,16,13,0.15) 70%), url("https://images.unsplash.com/photo-1772442363825-f2cb44fb73ad?auto=format&fit=crop&q=75&w=2000") center / cover; }
+.tile.t1 { background: linear-gradient(to top, rgba(20,16,13,0.7), rgba(20,16,13,0.05) 60%), url("https://images.unsplash.com/photo-1781358078297-d16242fe9272?auto=format&fit=crop&q=75&w=900") center / cover; }
+.tile.t2 { background: linear-gradient(to top, rgba(20,16,13,0.7), rgba(20,16,13,0.05) 60%), url("https://images.unsplash.com/photo-1604882767135-b41fac508fff?auto=format&fit=crop&q=75&w=900") center / cover; }
+.tile.t3 { background: linear-gradient(to top, rgba(20,16,13,0.7), rgba(20,16,13,0.05) 60%), url("https://images.unsplash.com/photo-1639751907353-3629fc00d2b2?auto=format&fit=crop&q=75&w=900") center / cover; }
