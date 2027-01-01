@@ -18,7 +18,7 @@ const CONFIG = {
   rate: 125,
   // Where the name, email and location are sent (a form service address).
   // Until this is set, the details a visitor types are not saved anywhere.
-  leadEndpoint: "",
+  leadEndpoint: "https://formspree.io/f/xrpkdwlo",
 
   // Prices by size, from the model (12/31): $125 per organizer hour.
   // organize = organizing only. products = organizing plus choosing,
@@ -201,6 +201,7 @@ document.querySelectorAll(".nav-toggle").forEach(btn => {
       spaces: p.map(labelOf).join(", "),
       total: p.reduce((t, s) => t + priceOf(s), 0)
     };
+    lead._subject = "Price request: " + lead.spaces;
     // Sends the details to you. Until leadEndpoint is set, nothing is saved.
     if (CONFIG.leadEndpoint) {
       fetch(CONFIG.leadEndpoint, {
@@ -246,7 +247,7 @@ document.querySelectorAll("form.inquiry").forEach(form => {
       fetch(CONFIG.leadEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(Object.assign({ type: subject }, data))
+        body: JSON.stringify(Object.assign({ type: subject, _subject: subject }, data))
       }).then(r => {
         if (!r.ok) throw new Error();
         form.reset();
