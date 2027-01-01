@@ -359,3 +359,8 @@ h3 { font-size: 1.2rem; letter-spacing: 0.08em; }
 .brand::before, .brand::after { content: ""; position: absolute; top: 0; bottom: 0; width: 0.92em; border: 1px solid currentColor; }
 .brand::before { left: 0; border-right: 0; }
 .brand::after { right: 0; border-left: 0; }
+
+/* Call line under the hero buttons */
+.panel-text .hero-call { margin: 22px 0 0; font-size: 0.95rem; color: rgba(255,255,255,0.88); }
+.hero-call a { color: #fff; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+.hero-call a:not([href]) { text-decoration: none; font-style: italic; opacity: 0.8; }

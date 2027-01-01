@@ -12,6 +12,8 @@ const CONFIG = {
   bookingUrl: "",
   // The address inquiries and emailed quotes go to.
   email: "",
+  // The phone number shown on the site, written the way it should read, e.g. "(212) 555-0100".
+  phone: "",
   // Flat amount charged to hold a date. Placeholder until decided.
   deposit: 250,
   // Price per organizer hour, used for spaces that are priced by hours.
@@ -229,6 +231,16 @@ document.querySelectorAll(".nav-toggle").forEach(btn => {
   modeHelp.textContent = help[mode];
   draw();
 })();
+
+/* Phone number: filled in from CONFIG so it is typed in one place */
+document.querySelectorAll("[data-phone]").forEach(a => {
+  if (CONFIG.phone) {
+    a.textContent = CONFIG.phone;
+    a.href = "tel:" + CONFIG.phone.replace(/[^0-9+]/g, "");
+  } else {
+    a.textContent = "number to come";
+  }
+});
 
 /* Inquiry forms: compose an email until a form service is chosen */
 document.querySelectorAll("form.inquiry").forEach(form => {
